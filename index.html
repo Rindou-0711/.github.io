@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第64回 螢夏祭 - 滋賀県立守山高等学校</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts (Noto Sans JP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 蛍の夜空をイメージしたオープニングアニメーション */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #064e3b 0%, #022c22 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            overflow: hidden;
+        }
+
+        /* 蛍の光を模したバックグラウンドアニメーション */
+        .firefly {
+            position: absolute;
+            background: radial-gradient(circle, rgba(163,230,53,0.8) 0%, rgba(163,230,53,0) 70%);
+            border-radius: 50%;
+            filter: blur(4px);
+            animation: floatAndGlow 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes floatAndGlow {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) scale(1);
+                opacity: 0.2;
+            }
+            50% {
+                transform: translateY(-40px) translateX(20px) scale(1.4);
+                opacity: 0.8;
+            }
+        }
+
+        .intro-text {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* スムーズ切り替えアニメーション */
+        .page-view {
+            transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen overflow-hidden">
+
+    <!-- 1. オープニングアニメーション -->
+    <div id="intro-overlay">
+        <!-- 蛍 of 守山 -->
+        <div class="firefly w-24 h-24 top-1/4 left-1/4" style="animation-delay: 0s;"></div>
+        <div class="firefly w-32 h-32 bottom-1/4 right-1/4" style="animation-delay: 1.5s;"></div>
+        <div class="firefly w-16 h-16 top-1/3 right-1/3" style="animation-delay: 3s;"></div>
+        
+        <div class="text-center text-white px-4 z-10">
+            <!-- 守高「M」×「蛍」を象徴するオリジナルSVGロゴ -->
+            <div class="intro-text mb-6 inline-block bg-emerald-950/40 p-6 rounded-full border border-emerald-500/30 backdrop-blur-md shadow-[0_0_30px_rgba(16,-185,129,0.3)]">
+                <svg class="w-20 h-20 text-lime-400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 70 L35 25 L50 55 L65 25 L80 70" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="50" cy="72" r="12" fill="#a3e635" class="animate-pulse" style="filter: drop-shadow(0 0 8px #a3e635);"/>
+                    <path d="M40 20 C42 12, 45 10, 48 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M60 20 C58 12, 55 10, 52 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1 class="intro-text text-4xl md:text-6xl font-black tracking-widest mb-4" style="animation-delay: 0.3s;">
+                第64回 螢夏祭
+            </h1>
+            <p class="intro-text text-lg md:text-xl font-medium tracking-widest text-emerald-300" style="animation-delay: 0.6s;">
+                - 天を貫く守高生のテンション、ここに極まる。 -
+            </p>
+            <div class="intro-text mt-4 text-xs text-slate-400 tracking-wider" style="animation-delay: 0.8s;">
+                滋賀県立守山高等学校・守山中学校
+            </div>
+            <button onclick="skipIntro()" class="intro-text mt-12 px-8 py-3 border border-emerald-500/50 hover:border-lime-400 bg-emerald-950/50 hover:bg-emerald-900/50 text-lime-400 rounded-full transition-all duration-300 text-sm font-semibold tracking-widest cursor-pointer shadow-[0_0_15px_rgba(163,230,53,0.1)]" style="animation-delay: 1s;">
+                ENTER ▷
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. ナビゲーションバー (上部バナー) -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-emerald-900/30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- 左端: 螢夏祭ロゴ -->
+            <button onclick="navigateTo('home')" class="flex items-center space-x-3 group text-left">
+                <div class="bg-emerald-950 border border-emerald-500/30 text-lime-400 p-1.5 rounded-lg shadow-[0_0_10px_rgba(163,230,53,0.2)]">
+                    <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 70 L35 25 L50 55 L65 25 L80 70" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="50" cy="72" r="14" fill="#a3e635"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-black text-lg md:text-xl tracking-wider text-white group-hover:text-lime-400 transition">螢夏祭 2027</span>
+                    <span class="text-[9px] text-emerald-400 font-bold tracking-tight">SHIGA MORIYAMA H.S.</span>
+                </div>
+            </button>
+
+            <!-- 中央/右側: デスクトップ用メニュー -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn font-bold text-lime-400 transition text-sm">お知らせ</button>
+                <button onclick="navigateTo('timetable')" id="nav-timetable" class="nav-btn font-bold text-slate-300 hover:text-lime-400 transition text-sm">タイムテーブル</button>
+                <button onclick="navigateTo('projects')" id="nav-projects" class="nav-btn font-bold text-slate-300 hover:text-lime-400 transition text-sm">企画検索</button>
+                <button onclick="navigateTo('download')" id="nav-download" class="nav-btn font-bold text-slate-300 hover:text-lime-400 transition text-sm flex items-center gap-1">
+                    <i data-lucide="download" class="w-4 h-4"></i>ダウンロード
+                </button>
+            </nav>
+
+            <div class="w-6 h-6 md:hidden"></div>
+        </div>
+    </header>
+
+    <!-- モバイル用フローティングボトムナビ -->
+    <div class="md:hidden fixed bottom-4 left-4 right-4 z-40 bg-slate-900/95 backdrop-blur-md shadow-2xl rounded-2xl border border-emerald-900/40 p-2.5 flex justify-around">
+        <button onclick="navigateTo('home')" id="mobile-nav-home" class="flex flex-col items-center text-lime-400 p-1 flex-1">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-1">お知らせ</span>
+        </button>
+        <button onclick="navigateTo('timetable')" id="mobile-nav-timetable" class="flex flex-col items-center text-slate-400 hover:text-lime-400 p-1 flex-1">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-1">時間割</span>
+        </button>
+        <button onclick="navigateTo('projects')" id="mobile-nav-projects" class="flex flex-col items-center text-slate-400 hover:text-lime-400 p-1 flex-1">
+            <i data-lucide="search" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-1">企画検索</span>
+        </button>
+        <button onclick="navigateTo('download')" id="mobile-nav-download" class="flex flex-col items-center text-slate-400 hover:text-lime-400 p-1 flex-1">
+            <i data-lucide="download" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold mt-1">DL</span>
+        </button>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-grow overflow-y-auto pb-24 md:pb-12">
+        
+        <!-- ヒーローセクション & カウントダウン -->
+        <section class="relative bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 text-white py-20 md:py-24 px-4 text-center overflow-hidden border-b border-emerald-950">
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-emerald-500/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+            
+            <div class="relative max-w-4xl mx-auto z-10">
+                <span class="bg-emerald-900/60 text-lime-400 text-xs font-black tracking-widest uppercase px-5 py-2 rounded-full border border-emerald-500/40 shadow-[0_0_15px_rgba(163,230,53,0.15)]">
+                    2027年 7月 開催予定 ｜ 滋賀県立守山中高 合同学園祭
+                </span>
+                <h2 class="text-4xl md:text-6xl font-black mt-6 tracking-wider bg-gradient-to-r from-white via-lime-300 to-emerald-300 bg-clip-text text-transparent">
+                    第64回 螢夏祭
+                </h2>
+
+                <!-- カウントダウンタイマー -->
+                <div class="mt-8 bg-slate-900/70 backdrop-blur-md rounded-2xl p-4 border border-emerald-800/30 max-w-md mx-auto shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div class="bg-emerald-950/80 p-2 rounded-xl border border-emerald-800/20">
+                            <span id="days" class="block text-xl md:text-3xl font-black text-lime-400">00</span>
+                            <span class="text-[9px] text-slate-400 font-bold">日</span>
+                        </div>
+                        <div class="bg-emerald-950/80 p-2 rounded-xl border border-emerald-800/20">
+                            <span id="hours" class="block text-xl md:text-3xl font-black">00</span>
+                            <span class="text-[9px] text-slate-400 font-bold">時間</span>
+                        </div>
+                        <div class="bg-emerald-950/80 p-2 rounded-xl border border-emerald-800/20">
+                            <span id="minutes" class="block text-xl md:text-3xl font-black">00</span>
+                            <span class="text-[9px] text-slate-400 font-bold">分</span>
+                        </div>
+                        <div class="bg-emerald-950/80 p-2 rounded-xl border border-emerald-800/20">
+                            <span id="seconds" class="block text-xl md:text-3xl font-black text-emerald-400">00</span>
+                            <span class="text-[9px] text-slate-400 font-bold">秒</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 管理者用総合パネル (ログイン後にフル稼働可能) -->
+        <section id="admin-panel" class="hidden max-w-4xl mx-auto mt-8 p-6 bg-emerald-50 border border-emerald-200 rounded-2xl mx-4 md:mx-auto shadow-md">
+            <div class="flex justify-between items-center mb-6 border-b border-emerald-200 pb-3">
+                <div class="flex items-center gap-2 text-emerald-800">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    <h3 class="text-lg font-bold">螢夏祭HP 統合コンテンツ管理システム</h3>
+                </div>
+                <button onclick="logoutAdmin()" class="text-xs font-bold text-red-600 hover:text-red-800 flex items-center gap-1 bg-red-50 px-3 py-1.5 rounded-lg border border-red-200">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>管理終了
+                </button>
+            </div>
+
+            <!-- 管理パネル内タブ -->
+            <div class="flex gap-2 mb-6 bg-emerald-900/10 p-1 rounded-xl">
+                <button onclick="switchAdminTab('news')" id="admin-tab-news" class="flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-800 text-white transition">お知らせ投稿</button>
+                <button onclick="switchAdminTab('timetable')" id="admin-tab-timetable" class="flex-1 py-2 rounded-lg text-xs font-bold text-emerald-800 hover:bg-emerald-800/10 transition">タイムテーブル追加</button>
+                <button onclick="switchAdminTab('projects')" id="admin-tab-projects" class="flex-1 py-2 rounded-lg text-xs font-bold text-emerald-800 hover:bg-emerald-800/10 transition">企画登録</button>
+                <button onclick="switchAdminTab('download')" id="admin-tab-download" class="flex-1 py-2 rounded-lg text-xs font-bold text-emerald-800 hover:bg-emerald-800/10 transition">資料登録</button>
+            </div>
+
+            <!-- A. お知らせ投稿フォーム -->
+            <div id="admin-form-news" class="space-y-4">
+                <h4 class="font-bold text-emerald-950 text-sm">【お知らせ】新規ポスト作成</h4>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">タイトル</label>
+                    <input type="text" id="news-input-title" placeholder="例: 屋内ステージスケジュール変更のお知らせ" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">カテゴリ</label>
+                        <select id="news-input-category" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
+                            <option value="重要">重要</option>
+                            <option value="校内向け">校内向け</option>
+                            <option value="一般公開">一般公開</option>
+                            <option value="速報">速報・結果発表</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">投稿者</label>
+                        <input type="text" id="news-input-author" placeholder="螢夏祭実行委員会 本部" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">添付写真</label>
+                    <input type="file" id="news-input-image" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-emerald-100 file:text-emerald-700 hover:file:bg-emerald-200">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">本文内容</label>
+                    <textarea id="news-input-content" rows="3" placeholder="お知らせの詳細テキスト..." class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"></textarea>
+                </div>
+                <button onclick="submitNews()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl text-xs font-bold transition">お知らせを配信</button>
+            </div>
+
+            <!-- B. タイムテーブル追加フォーム -->
+            <div id="admin-form-timetable" class="space-y-4 hidden">
+                <h4 class="font-bold text-emerald-950 text-sm">【タイムテーブル】枠の追加</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">日程カテゴリ</label>
+                        <select id="tt-input-day" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
+                            <option value="1">Day 1 (校内文化祭)</option>
+                            <option value="2">Day 2 (市民ホール)</option>
+                            <option value="3">Day 3 (体育祭/FP)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">時間帯</label>
+                        <input type="text" id="tt-input-time" placeholder="例: 13:00 - 14:15" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">場所・エリア</label>
+                        <input type="text" id="tt-input-location" placeholder="例: 体育館ステージ" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">プログラム・演目名</label>
+                    <input type="text" id="tt-input-title" placeholder="例: 軽音楽部 Live stage" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">プログラム詳細説明</label>
+                    <textarea id="tt-input-desc" rows="2" placeholder="公演内容や出演予定など..." class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"></textarea>
+                </div>
+                <button onclick="submitTimetable()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl text-xs font-bold transition">タイムテーブルに追加</button>
+            </div>
+
+            <!-- C. 企画登録フォーム -->
+            <div id="admin-form-projects" class="space-y-4 hidden">
+                <h4 class="font-bold text-emerald-950 text-sm">【企画・出し物】新規登録</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">企画団体（クラス/部活）</label>
+                        <input type="text" id="proj-input-group" placeholder="例: 2年4組" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">企画タイトル</label>
+                        <input type="text" id="proj-input-title" placeholder="例: お化け屋敷「怨霊病棟」" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">カテゴリ</label>
+                        <select id="proj-input-category" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
+                            <option value="food">食品販売 🍿</option>
+                            <option value="game">体験・娯楽 🎯</option>
+                            <option value="exhibit">芸術・展示 🎨</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">場所</label>
+                        <input type="text" id="proj-input-location" placeholder="例: 本館1F 104教室" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">料金・参加費</label>
+                        <input type="text" id="proj-input-price" placeholder="例: 200円 / 無料" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">検索タグキーワード（半角スペース区切り）</label>
+                        <input type="text" id="proj-input-tags" placeholder="例: ホラー おばけ 体験型 2-4" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">イメージ写真</label>
+                    <input type="file" id="proj-input-image" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-emerald-100 file:text-emerald-700 hover:file:bg-emerald-200">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">企画紹介文</label>
+                    <textarea id="proj-input-desc" rows="3" placeholder="どんな体験ができるか紹介してください..." class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"></textarea>
+                </div>
+                <button onclick="submitProject()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl text-xs font-bold transition">企画を追加登録する</button>
+            </div>
+
+            <!-- D. 資料追加フォーム -->
+            <div id="admin-form-download" class="space-y-4 hidden">
+                <h4 class="font-bold text-emerald-950 text-sm">【ダウンロード】資料のアップロード</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">資料の正式名</label>
+                        <input type="text" id="dl-input-title" placeholder="例: 屋外臨時テント案内マップ (PDF)" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ステータスや補足説明</label>
+                        <input type="text" id="dl-input-subtitle" placeholder="例: 第1版 公開中" class="w-full p-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ダウンロードさせるファイル本体</label>
+                    <input type="file" id="dl-input-file" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-emerald-100 file:text-emerald-700 hover:file:bg-emerald-200">
+                    <p class="text-[10px] text-slate-400 mt-1">※ブラウザの保存容量制限があるため、資料ファイルは数MB以下の軽量なものを推奨します。</p>
+                </div>
+                <button onclick="submitDownload()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl text-xs font-bold transition">ダウンロード資料を登録する</button>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-emerald-200 flex justify-end">
+                <button onclick="resetAllData()" class="text-xs text-slate-400 hover:text-red-500 flex items-center gap-1 transition">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>すべての変更を破棄して初期設定に戻す
+                </button>
+            </div>
+        </section>
+
+        <!-- パスワード認証モーダル (秘密の鍵からのみ呼び出される) -->
+        <div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 text-center mb-1">認証手続き</h4>
+                <p class="text-xs text-slate-500 text-center mb-5">螢夏祭 実行委員会本部 管理者権限を要求します。</p>
+                <div class="mb-4">
+                    <input type="password" id="admin-pass-input" placeholder="パスワードを入力してください" class="w-full p-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-center text-sm font-semibold tracking-wider">
+                    <p id="login-error-msg" class="text-rose-500 text-[10px] font-bold text-center mt-2 hidden">パスワードが正しくありません。</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="closeLoginModal()" class="flex-1 border border-slate-200 hover:bg-slate-50 py-2.5 rounded-xl text-xs font-bold text-slate-600 transition">
+                        キャンセル
+                    </button>
+                    <button onclick="attemptLogin()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl text-xs font-bold transition">
+                        アンロック
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 各ページセクション ================= -->
+
+        <!-- ページ A: お知らせ一覧 (Home) -->
+        <section id="view-home" class="page-view max-w-4xl mx-auto py-12 px-4">
+            <div class="flex items-center gap-2.5 mb-8">
+                <div class="p-2 bg-emerald-100 text-emerald-800 rounded-xl">
+                    <i data-lucide="megaphone" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl md:text-3xl font-black tracking-wider">お知らせ配信</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">螢夏祭のリアルタイム最新ニュース</p>
+                </div>
+            </div>
+            <!-- お知らせコンテナ -->
+            <div id="news-container" class="space-y-6">
+                <!-- 動的に挿入 -->
+            </div>
+        </section>
+
+        <!-- ページ B: タイムテーブル (Timetable) -->
+        <section id="view-timetable" class="page-view max-w-4xl mx-auto py-12 px-4 hidden">
+            <div class="text-center mb-10">
+                <i data-lucide="clock" class="text-emerald-600 w-10 h-10 mx-auto mb-2"></i>
+                <h3 class="text-2xl md:text-3xl font-black tracking-wider">3Days タイムテーブル</h3>
+                <p class="text-slate-500 text-xs md:text-sm mt-1">各日を彩る熱狂のプログラムスケジュールです。</p>
+            </div>
+
+            <!-- 日程切り替えタブ -->
+            <div class="flex justify-center mb-8 bg-slate-200 p-1.5 rounded-2xl max-w-md mx-auto shadow-inner">
+                <button onclick="switchDay(1)" id="tab-day1" class="flex-1 py-2.5 text-center font-bold text-xs rounded-xl bg-white text-emerald-950 shadow-sm transition duration-300">
+                    Day 1 (校内文化祭)
+                </button>
+                <button onclick="switchDay(2)" id="tab-day2" class="flex-1 py-2.5 text-center font-bold text-xs rounded-xl text-slate-600 hover:text-slate-900 transition duration-300">
+                    Day 2 (市民ホール)
+                </button>
+                <button onclick="switchDay(3)" id="tab-day3" class="flex-1 py-2.5 text-center font-bold text-xs rounded-xl text-slate-600 hover:text-slate-900 transition duration-300">
+                    Day 3 (体育祭/FP)
+                </button>
+            </div>
+
+            <!-- タイムテーブルリストコンテナ -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 overflow-hidden">
+                <div id="timetable-container" class="divide-y divide-slate-100">
+                    <!-- 動的生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ページ C: 出し物・企画検索 (Projects) -->
+        <section id="view-projects" class="page-view max-w-6xl mx-auto py-12 px-4 hidden">
+            <div class="text-center mb-10">
+                <i data-lucide="store" class="text-emerald-600 w-10 h-10 mx-auto mb-2"></i>
+                <h3 class="text-2xl md:text-3xl font-black tracking-wider">出し物・展示検索</h3>
+                <p class="text-slate-500 text-xs md:text-sm mt-1">守高生・守中生による個性豊かな企画を、リアルタイム検索！</p>
+            </div>
+
+            <!-- フィルタリング & 検索フォーム -->
+            <div class="flex flex-col md:flex-row gap-4 mb-8 justify-center">
+                <div class="relative flex-1 max-w-md">
+                    <i data-lucide="search" class="absolute left-3.5 top-3.5 text-slate-400 w-5 h-5"></i>
+                    <input type="text" id="search-input" onkeyup="filterProjects()" placeholder="クラス、店名、キーワードで検索..." class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm text-sm">
+                </div>
+                <div class="flex flex-wrap gap-1.5 justify-center">
+                    <button onclick="setCategoryFilter('all')" id="btn-filter-all" class="px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition">
+                        すべて
+                    </button>
+                    <button onclick="setCategoryFilter('food')" id="btn-filter-food" class="px-4 py-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold transition">
+                        食品販売 🍿
+                    </button>
+                    <button onclick="setCategoryFilter('game')" id="btn-filter-game" class="px-4 py-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold transition">
+                        体験・娯楽 🎯
+                    </button>
+                    <button onclick="setCategoryFilter('exhibit')" id="btn-filter-exhibit" class="px-4 py-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold transition">
+                        芸術・展示 🎨
+                    </button>
+                </div>
+            </div>
+
+            <!-- 出し物カード一覧 -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- JavaScriptで動的生成 -->
+            </div>
+        </section>
+
+        <!-- ページ D: 資料ダウンロード (Download) -->
+        <section id="view-download" class="page-view max-w-4xl mx-auto py-12 px-4 hidden">
+            <div class="text-center mb-10">
+                <i data-lucide="download-cloud" class="w-12 h-12 mx-auto mb-3 text-emerald-600"></i>
+                <h3 class="text-2xl md:text-3xl font-black tracking-wider">公式資料ダウンロード</h3>
+                <p class="text-slate-500 text-xs md:text-sm mt-1">パンフレットや、会場案内マップなどをアップロードまたは入手できます。</p>
+            </div>
+
+            <div id="downloads-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <!-- JavaScriptで動的生成 -->
+            </div>
+        </section>
+
+        <!-- 汎用ダウンロード処理用ポップアップ -->
+        <div id="demo-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-100">
+                <div id="modal-icon-container" class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="check-circle" class="w-6 h-6"></i>
+                </div>
+                <h4 id="modal-title-text" class="text-base font-extrabold text-slate-900 mb-2">確認</h4>
+                <p id="demo-modal-text" class="text-xs text-slate-500 leading-relaxed mb-6"></p>
+                <button onclick="closeDemoModal()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl text-xs font-bold transition">
+                    閉じる
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 3. フッター (学校の情報 & コピーライト & SNS) -->
+    <footer class="bg-slate-950 text-slate-400 pt-16 pb-24 md:pb-12 border-t border-emerald-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 pb-12">
+            
+            <!-- 左カラム: 学校ロゴ・螢夏祭について -->
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2 text-white">
+                    <div class="bg-emerald-900/60 p-2 rounded-lg text-lime-400 border border-emerald-800/40">
+                        <svg class="w-6 h-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 70 L35 25 L50 55 L65 25 L80 70" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="50" cy="72" r="14" fill="#a3e635"/>
+                        </svg>
+                    </div>
+                    <span class="font-extrabold text-lg tracking-wider text-white">第64回 螢夏祭</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    滋賀県立守山高等学校・中学校が総力を結集してお届けする夏の祭典。校内文化祭、市民ホールでの合唱コンクール、安定した感動と熱気をもたらすアリーナでの白熱の体育祭・FPが一丸となって最高の思い出を創り上げます。
+                </p>
+                <!-- SNSアカウント一覧 -->
+                <div class="flex space-x-4 pt-2">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition duration-200 text-slate-400" title="守山高校公式Instagram">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition duration-200 text-slate-400" title="公式X (旧Twitter)">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition duration-200 text-slate-400" title="公式YouTube">
+                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 中カラム: サイトクイックナビ -->
+            <div>
+                <h4 class="text-white font-extrabold text-xs tracking-widest uppercase mb-4 text-emerald-400">コンテンツリンク</h4>
+                <ul class="space-y-2.5 text-xs">
+                    <li><button onclick="navigateTo('home')" class="hover:text-white transition flex items-center gap-2">📢 お知らせ</button></li>
+                    <li><button onclick="navigateTo('timetable')" class="hover:text-white transition flex items-center gap-2">🕒 3Days タイムテーブル</button></li>
+                    <li><button onclick="navigateTo('projects')" class="hover:text-white transition flex items-center gap-2">🍿 模擬店・出し物検索</button></li>
+                    <li><button onclick="navigateTo('download')" class="hover:text-white transition flex items-center gap-2">📂 各種ダウンロード</button></li>
+                </ul>
+            </div>
+
+            <!-- 右カラム: 滋賀県立守山高等学校の正確な住所アクセス -->
+            <div class="space-y-4 text-xs">
+                <h4 class="text-white font-extrabold text-xs tracking-widest uppercase mb-4 text-emerald-400">滋賀県立守山高等学校情報</h4>
+                <div class="space-y-3 leading-relaxed">
+                    <p class="flex items-start gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                        <span>〒524-0022<br>滋賀県守山市守山三丁目12番1号<br><span class="text-slate-500">JR琵覇湖線 「守山駅」下車 徒歩約15分</span></span>
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                        <span>TEL: 077-582-1155</span>
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                        <span>E-mail: moriyama-h-info@shiga-ec.ed.jp</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- コピーライト (※管理者用：©マークを5回連打でログイン modal が秘密裏に起動！) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-emerald-950 pt-8 text-center text-[10px] text-slate-500">
+            <p>
+                <span onclick="registerCopyrightClick()" class="cursor-pointer select-none font-bold hover:text-emerald-400 transition-colors duration-150">©</span> 
+                2027 滋賀県立守山高等学校・中学校 螢夏祭実行委員会 All Rights Reserved.
+            </p>
+            <p class="mt-2 text-slate-600">※本Webサイトは、生徒による学園祭特設サイト作成・公開練習用のテンプレートです。</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript ロジック -->
+    <script>
+        // 設定用：難読化されたパスワード（元の文字： "keika64moriyama"）
+        // atob("a2Vpa2E2NG1vcml5YW1h") === "keika64moriyama"
+        const OBFUSCATED_HASH = "a2Vpa2E2NG1vcml5YW1h";
+
+        // 初期表示お知らせデータを空に
+        const defaultNews = [];
+
+        // 初期表示タイムスケジュールデータを空に
+        const defaultTimetable = [];
+
+        // 初期表示企画データを空に
+        const defaultProjects = [];
+
+        // 初期表示ダウンロードデータを空に
+        const defaultDownloads = [];
+
+        // アプリケーション内のグローバル状態
+        let currentDayTab = 1;
+        let activeProjectCategory = 'all';
+        let copyrightClickCount = 0;
+        let activeAdminTab = 'news';
+
+        // ページロード時の初期設定
+        window.addEventListener('load', () => {
+            lucide.createIcons();
+
+            // 2.5秒後に自動的にオープニングを閉じる
+            setTimeout(() => { skipIntro(); }, 2500);
+
+            // ローカルストレージデータのイニシャライズ
+            initStorage();
+
+            // データの表示レンダリング
+            renderNews();
+            renderTimetables();
+            renderProjects();
+            renderDownloads();
+
+            // カウントダウン開始
+            startCountdown();
+
+            // スクロールフェードイン
+            setupScrollAnimation();
+        });
+
+        // 蛍オープニングのスキップ処理
+        function skipIntro() {
+            const overlay = document.getElementById('intro-overlay');
+            if (overlay) {
+                overlay.style.transform = 'translateY(-100%)';
+                document.body.classList.remove('overflow-hidden');
+                setTimeout(() => { overlay.style.display = 'none'; }, 800);
+            }
+        }
+
+        // --- 仮想ナビゲーション (SPAビューの切り替え) ---
+        function navigateTo(pageId) {
+            const pages = ['home', 'timetable', 'projects', 'download'];
+            pages.forEach(p => {
+                document.getElementById(`view-${p}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${p}`);
+                if (navBtn) {
+                    navBtn.className = "nav-btn font-bold text-slate-300 hover:text-lime-400 transition text-sm";
+                }
+                const mobileNavBtn = document.getElementById(`mobile-nav-${p}`);
+                if (mobileNavBtn) {
+                    mobileNavBtn.className = "flex flex-col items-center text-slate-400 hover:text-lime-400 p-1 flex-1";
+                }
+            });
+
+            const activePage = document.getElementById(`view-${pageId}`);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+                activePage.style.opacity = 0;
+                setTimeout(() => { activePage.style.opacity = 1; }, 50);
+            }
+
+            const activeNav = document.getElementById(`nav-${pageId}`);
+            if (activeNav) {
+                activeNav.className = "nav-btn font-bold text-lime-400 transition text-sm";
+            }
+            const activeMobileNav = document.getElementById(`mobile-nav-${pageId}`);
+            if (activeMobileNav) {
+                activeMobileNav.className = "flex flex-col items-center text-lime-400 p-1 flex-1";
+            }
+
+            document.querySelector('main').scrollTop = 0;
+        }
+
+        // --- 秘密の隠しログイン認証 (コピーライトを5回クリックで発動) ---
+        function registerCopyrightClick() {
+            copyrightClickCount++;
+            if (copyrightClickCount >= 5) {
+                copyrightClickCount = 0;
+                promptAdminLogin();
+            }
+        }
+
+        function promptAdminLogin() {
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('login-error-msg').classList.add('hidden');
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function attemptLogin() {
+            const entered = document.getElementById('admin-pass-input').value;
+            if (btoa(entered) === OBFUSCATED_HASH) {
+                sessionStorage.setItem('keikasai_admin_logged_in', 'true');
+                closeLoginModal();
+                showAdminPanel();
+                // ログイン成功時にゴミ箱アイコンなどを描画するために再生成
+                renderNews();
+                renderTimetables();
+                renderProjects();
+                renderDownloads();
+                document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('login-error-msg').classList.remove('hidden');
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('admin-panel').classList.remove('hidden');
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('keikasai_admin_logged_in');
+            document.getElementById('admin-panel').classList.add('hidden');
+            // ログアウト時にゴミ箱アイコンを消去するために再生成
+            renderNews();
+            renderTimetables();
+            renderProjects();
+            renderDownloads();
+        }
+
+        // 管理パネル内の入力フォーム切り替え
+        function switchAdminTab(tabName) {
+            activeAdminTab = tabName;
+            const tabs = ['news', 'timetable', 'projects', 'download'];
+            tabs.forEach(t => {
+                document.getElementById(`admin-form-${t}`).classList.add('hidden');
+                document.getElementById(`admin-tab-${t}`).className = "flex-1 py-2 rounded-lg text-xs font-bold text-emerald-800 hover:bg-emerald-800/10 transition";
+            });
+
+            document.getElementById(`admin-form-${tabName}`).classList.remove('hidden');
+            document.getElementById(`admin-tab-${tabName}`).className = "flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-800 text-white transition";
+        }
+
+        // --- データ永続化 (Storage) ---
+        function initStorage() {
+            if (localStorage.getItem('moriyama_keikasai_news') === null) {
+                localStorage.setItem('moriyama_keikasai_news', JSON.stringify(defaultNews));
+            }
+            if (localStorage.getItem('moriyama_keikasai_timetable') === null) {
+                localStorage.setItem('moriyama_keikasai_timetable', JSON.stringify(defaultTimetable));
+            }
+            if (localStorage.getItem('moriyama_keikasai_projects') === null) {
+                localStorage.setItem('moriyama_keikasai_projects', JSON.stringify(defaultProjects));
+            }
+            if (localStorage.getItem('moriyama_keikasai_downloads') === null) {
+                localStorage.setItem('moriyama_keikasai_downloads', JSON.stringify(defaultDownloads));
+            }
+
+            if (sessionStorage.getItem('keikasai_admin_logged_in') === 'true') {
+                showAdminPanel();
+            }
+        }
+
+        function getStoredData(key) {
+            return JSON.parse(localStorage.getItem(key)) || [];
+        }
+
+        function saveStoredData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        function getBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // ================= 各種投稿・削除のサブミット処理 =================
+
+        // A. お知らせ投稿
+        async function submitNews() {
+            const title = document.getElementById('news-input-title').value.trim();
+            const category = document.getElementById('news-input-category').value;
+            const author = document.getElementById('news-input-author').value.trim() || '螢夏祭実行委員会 本部';
+            const content = document.getElementById('news-input-content').value.trim();
+            const imageFile = document.getElementById('news-input-image').files[0];
+
+            if (!title || !content) {
+                alert('タイトルと本文を入力してください。');
+                return;
+            }
+
+            let b64Image = "";
+            if (imageFile) {
+                try {
+                    b64Image = await getBase64(imageFile);
+                } catch (e) {
+                    alert('画像のアップロードに失敗しました。');
+                }
+            }
+
+            const today = new Date();
+            const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+
+            const newPost = {
+                id: Date.now(),
+                date: dateStr,
+                category,
+                title,
+                author,
+                content,
+                image: b64Image
+            };
+
+            const list = getStoredData('moriyama_keikasai_news');
+            list.unshift(newPost);
+            saveStoredData('moriyama_keikasai_news', list);
+
+            document.getElementById('news-input-title').value = '';
+            document.getElementById('news-input-content').value = '';
+            document.getElementById('news-input-image').value = '';
+
+            renderNews();
+            navigateTo('home');
+        }
+
+        function deleteNewsItem(id) {
+            // 管理者ログイン状態のみ削除を受け付けるガード
+            if (sessionStorage.getItem('keikasai_admin_logged_in') !== 'true') {
+                alert('削除権限がありません。');
+                return;
+            }
+            if (confirm('このお知らせを削除しますか？')) {
+                let list = getStoredData('moriyama_keikasai_news');
+                list = list.filter(n => n.id !== id);
+                saveStoredData('moriyama_keikasai_news', list);
+                renderNews();
+            }
+        }
+
+        // B. タイムテーブル追加
+        function submitTimetable() {
+            const day = parseInt(document.getElementById('tt-input-day').value);
+            const time = document.getElementById('tt-input-time').value.trim();
+            const location = document.getElementById('tt-input-location').value.trim();
+            const title = document.getElementById('tt-input-title').value.trim();
+            const desc = document.getElementById('tt-input-desc').value.trim();
+
+            if (!time || !location || !title) {
+                alert('必須項目（時間帯、場所、プログラム名）を入力してください。');
+                return;
+            }
+
+            const newTT = {
+                id: Date.now(),
+                day,
+                time,
+                location,
+                title,
+                desc
+            };
+
+            const list = getStoredData('moriyama_keikasai_timetable');
+            list.push(newTT);
+            saveStoredData('moriyama_keikasai_timetable', list);
+
+            document.getElementById('tt-input-time').value = '';
+            document.getElementById('tt-input-location').value = '';
+            document.getElementById('tt-input-title').value = '';
+            document.getElementById('tt-input-desc').value = '';
+
+            renderTimetables();
+            navigateTo('timetable');
+            switchDay(day);
+        }
+
+        function deleteTimetableItem(id) {
+            if (sessionStorage.getItem('keikasai_admin_logged_in') !== 'true') {
+                alert('削除権限がありません。');
+                return;
+            }
+            if (confirm('このタイムテーブル枠を削除しますか？')) {
+                let list = getStoredData('moriyama_keikasai_timetable');
+                list = list.filter(t => t.id !== id);
+                saveStoredData('moriyama_keikasai_timetable', list);
+                renderTimetables();
+            }
+        }
+
+        // C. 企画登録
+        async function submitProject() {
+            const group = document.getElementById('proj-input-group').value.trim();
+            const title = document.getElementById('proj-input-title').value.trim();
+            const category = document.getElementById('proj-input-category').value;
+            const location = document.getElementById('proj-input-location').value.trim();
+            const price = document.getElementById('proj-input-price').value.trim();
+            const tags = document.getElementById('proj-input-tags').value.trim();
+            const desc = document.getElementById('proj-input-desc').value.trim();
+            const imageFile = document.getElementById('proj-input-image').files[0];
+
+            if (!group || !title || !location || !price) {
+                alert('必須項目をすべて入力してください。');
+                return;
+            }
+
+            let b64Image = "";
+            if (imageFile) {
+                try {
+                    b64Image = await getBase64(imageFile);
+                } catch (e) {
+                    alert('企画用画像の読み込みに失敗しました。');
+                }
+            }
+
+            const newProject = {
+                id: Date.now(),
+                group,
+                title,
+                category,
+                location,
+                price,
+                tags: `${group} ${title} ${tags}`,
+                desc,
+                image: b64Image
+            };
+
+            const list = getStoredData('moriyama_keikasai_projects');
+            list.unshift(newProject);
+            saveStoredData('moriyama_keikasai_projects', list);
+
+            document.getElementById('proj-input-group').value = '';
+            document.getElementById('proj-input-title').value = '';
+            document.getElementById('proj-input-location').value = '';
+            document.getElementById('proj-input-price').value = '';
+            document.getElementById('proj-input-tags').value = '';
+            document.getElementById('proj-input-desc').value = '';
+            document.getElementById('proj-input-image').value = '';
+
+            renderProjects();
+            navigateTo('projects');
+        }
+
+        function deleteProjectItem(id) {
+            if (sessionStorage.getItem('keikasai_admin_logged_in') !== 'true') {
+                alert('削除権限がありません。');
+                return;
+            }
+            if (confirm('この企画を削除しますか？')) {
+                let list = getStoredData('moriyama_keikasai_projects');
+                list = list.filter(p => p.id !== id);
+                saveStoredData('moriyama_keikasai_projects', list);
+                renderProjects();
+            }
+        }
+
+        // D. 資料ダウンロード追加
+        async function submitDownload() {
+            const title = document.getElementById('dl-input-title').value.trim();
+            const subtitle = document.getElementById('dl-input-subtitle').value.trim();
+            const fileElement = document.getElementById('dl-input-file').files[0];
+
+            if (!title) {
+                alert('資料のタイトルは必須です。');
+                return;
+            }
+
+            let fileData = "";
+            let fileName = "";
+            if (fileElement) {
+                try {
+                    fileData = await getBase64(fileElement);
+                    fileName = fileElement.name;
+                } catch (e) {
+                    alert('ファイルのアップロード処理に失敗しました。');
+                    return;
+                }
+            }
+
+            const newDL = {
+                id: Date.now(),
+                title,
+                subtitle: subtitle || 'ダウンロード可能',
+                fileData,
+                fileName
+            };
+
+            const list = getStoredData('moriyama_keikasai_downloads');
+            list.push(newDL);
+            saveStoredData('moriyama_keikasai_downloads', list);
+
+            document.getElementById('dl-input-title').value = '';
+            document.getElementById('dl-input-subtitle').value = '';
+            document.getElementById('dl-input-file').value = '';
+
+            renderDownloads();
+            navigateTo('download');
+        }
+
+        function deleteDownloadItem(id) {
+            if (sessionStorage.getItem('keikasai_admin_logged_in') !== 'true') {
+                alert('削除権限がありません。');
+                return;
+            }
+            if (confirm('このダウンロード資料を削除しますか？')) {
+                let list = getStoredData('moriyama_keikasai_downloads');
+                list = list.filter(d => d.id !== id);
+                saveStoredData('moriyama_keikasai_downloads', list);
+                renderDownloads();
+            }
+        }
+
+        // すべて初期化
+        function resetAllData() {
+            if (sessionStorage.getItem('keikasai_admin_logged_in') !== 'true') {
+                alert('権限がありません。');
+                return;
+            }
+            if (confirm('投稿されたデータをすべて消去して最初の状態に戻します。よろしいですか？')) {
+                localStorage.setItem('moriyama_keikasai_news', JSON.stringify([]));
+                localStorage.setItem('moriyama_keikasai_timetable', JSON.stringify([]));
+                localStorage.setItem('moriyama_keikasai_projects', JSON.stringify([]));
+                localStorage.setItem('moriyama_keikasai_downloads', JSON.stringify([]));
+                renderNews();
+                renderTimetables();
+                renderProjects();
+                renderDownloads();
+                alert('リセットが完了しました。');
+            }
+        }
+
+        // ================= レンダリング（表示構築） =================
+
+        // A. お知らせの描画 (削除ボタンは管理者ログイン時のみ)
+        function renderNews() {
+            const newsList = getStoredData('moriyama_keikasai_news');
+            const container = document.getElementById('news-container');
+            const isAdmin = sessionStorage.getItem('keikasai_admin_logged_in') === 'true';
+
+            container.innerHTML = '';
+
+            if (newsList.length === 0) {
+                container.innerHTML = `<div class="text-center text-slate-400 py-12 text-sm bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <i data-lucide="info" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>現在、お知らせはありません。
+                </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            newsList.forEach(news => {
+                let badgeColor = 'bg-slate-100 text-slate-700';
+                if (news.category === '重要') badgeColor = 'bg-rose-100 text-rose-700 border border-rose-200/50';
+                if (news.category === '速報') badgeColor = 'bg-lime-100 text-lime-800 border border-lime-200/50';
+                if (news.category === '一般公開') badgeColor = 'bg-emerald-100 text-emerald-800 border border-emerald-200/50';
+
+                // 管理者ログイン時のみ削除ボタンを有効化して表示
+                const deleteBtn = isAdmin 
+                    ? `<button onclick="deleteNewsItem(${news.id})" class="absolute right-4 top-4 text-slate-300 hover:text-rose-500 transition duration-150 p-2" title="削除">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
+                       </button>`
+                    : '';
+
+                const imgTag = news.image 
+                    ? `<div class="mt-4 overflow-hidden rounded-xl border border-slate-100 max-h-96 bg-slate-50">
+                        <img src="${news.image}" alt="添付写真" class="w-full h-full object-contain mx-auto">
+                       </div>` 
+                    : '';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition duration-200 relative group';
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="text-xs text-slate-400 font-bold">${news.date}</span>
+                        <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full ${badgeColor}">${news.category}</span>
+                        <span class="text-[10px] text-slate-400 ml-auto font-medium">${news.author}</span>
+                    </div>
+                    <h4 class="text-base md:text-lg font-extrabold text-slate-900 mb-2">${escapeText(news.title)}</h4>
+                    <p class="text-slate-600 text-xs md:text-sm whitespace-pre-wrap leading-relaxed">${escapeText(news.content)}</p>
+                    ${imgTag}
+                    ${deleteBtn}
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // B. タイムテーブルの描画 (削除ボタンは管理者ログイン時のみ)
+        function renderTimetables() {
+            const list = getStoredData('moriyama_keikasai_timetable');
+            const container = document.getElementById('timetable-container');
+            const isAdmin = sessionStorage.getItem('keikasai_admin_logged_in') === 'true';
+
+            container.innerHTML = '';
+
+            const filtered = list.filter(item => item.day === currentDayTab);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center text-slate-400 py-12 text-sm">現在、この日程にタイムスケジュールはありません。</div>`;
+                return;
+            }
+
+            filtered.sort((a,b) => a.time.localeCompare(b.time));
+
+            filtered.forEach(item => {
+                // 管理者ログイン時のみ削除ボタンを表示
+                const deleteBtn = isAdmin 
+                    ? `<button onclick="deleteTimetableItem(${item.id})" class="text-slate-300 hover:text-rose-500 transition duration-150 ml-auto p-1.5" title="削除">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                       </button>`
+                    : '';
+
+                let themeColor = 'bg-emerald-50 border-emerald-200/50 text-emerald-700';
+                if (item.day === 2) themeColor = 'bg-cyan-50 border-cyan-200/50 text-cyan-700';
+                if (item.day === 3) themeColor = 'bg-lime-50 border-lime-200/50 text-lime-700';
+
+                const row = document.createElement('div');
+                row.className = 'p-5 flex items-start gap-4 hover:bg-slate-50/80 transition relative';
+                row.innerHTML = `
+                    <span class="${themeColor} border font-bold px-3 py-1.5 rounded-lg text-[10px] md:text-xs whitespace-nowrap shadow-sm">${item.time}</span>
+                    <div class="flex-grow">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <h4 class="font-extrabold text-slate-900 text-sm md:text-base">${escapeText(item.title)}</h4>
+                            <span class="text-[9px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">📍 ${escapeText(item.location)}</span>
+                        </div>
+                        <p class="text-slate-600 text-xs mt-1.5 leading-relaxed">${escapeText(item.desc)}</p>
+                    </div>
+                    ${deleteBtn}
+                `;
+                container.appendChild(row);
+            });
+            lucide.createIcons();
+        }
+
+        function switchDay(dayNum) {
+            currentDayTab = dayNum;
+            const tabs = [1, 2, 3];
+            tabs.forEach(d => {
+                const btn = document.getElementById(`tab-day${d}`);
+                btn.className = "flex-1 py-2.5 text-center font-bold text-xs rounded-xl text-slate-600 hover:text-slate-900 transition duration-300";
+            });
+
+            document.getElementById(`tab-day${dayNum}`).className = "flex-1 py-2.5 text-center font-bold text-xs rounded-xl bg-white text-emerald-950 shadow-sm transition duration-300";
+            renderTimetables();
+        }
+
+        // C. 企画の描画 (削除ボタンは管理者ログイン時のみ)
+        function renderProjects() {
+            const list = getStoredData('moriyama_keikasai_projects');
+            const grid = document.getElementById('projects-grid');
+            const isAdmin = sessionStorage.getItem('keikasai_admin_logged_in') === 'true';
+
+            grid.innerHTML = '';
+
+            const filtered = list.filter(p => activeProjectCategory === 'all' || p.category === activeProjectCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center text-slate-400 py-12 text-sm bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    企画が見つかりませんでした。
+                </div>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                // 管理者ログイン時のみ削除ボタンをレンダリング
+                const deleteBtn = isAdmin 
+                    ? `<button onclick="deleteProjectItem(${p.id})" class="absolute right-3 top-3 bg-white/90 text-slate-500 hover:text-rose-500 rounded-full p-2 border border-slate-100 shadow transition duration-150" title="削除">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                       </button>`
+                    : '';
+
+                let catLabel = '食品販売';
+                let catColor = 'bg-red-500';
+                if (p.category === 'game') { catLabel = '体験・娯楽'; catColor = 'bg-indigo-500'; }
+                if (p.category === 'exhibit') { catLabel = '芸術・展示'; catColor = 'bg-emerald-500'; }
+
+                const imageArea = p.image 
+                    ? `<div class="h-48 bg-slate-100 relative">
+                        <img src="${p.image}" alt="企画画像" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 ${catColor} text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">${catLabel}</span>
+                        ${deleteBtn}
+                       </div>`
+                    : `<div class="h-48 bg-emerald-950/20 text-emerald-800 font-black text-xl flex flex-col gap-1 items-center justify-center relative p-4 text-center border-b border-slate-100">
+                        <i data-lucide="image" class="w-8 h-8 text-emerald-700/50"></i>
+                        <span class="text-xs font-bold text-emerald-800/60">${escapeText(p.group)}</span>
+                        <span class="absolute top-3 left-3 ${catColor} text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">${catLabel}</span>
+                        ${deleteBtn}
+                       </div>`;
+
+                const card = document.createElement('div');
+                card.className = 'project-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition duration-300 relative';
+                card.setAttribute('data-category', p.category);
+                card.setAttribute('data-tags', p.tags);
+
+                card.innerHTML = `
+                    ${imageArea}
+                    <div class="p-5">
+                        <span class="text-[10px] text-emerald-600 font-bold uppercase tracking-wider">${escapeText(p.group)}</span>
+                        <h4 class="text-base font-extrabold text-slate-900 mt-1">${escapeText(p.title)}</h4>
+                        <p class="text-slate-500 text-xs mt-2.5 leading-relaxed min-h-[48px]">${escapeText(p.desc)}</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+                            <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i>${escapeText(p.location)}</span>
+                            <span class="font-extrabold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded">${escapeText(p.price)}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function setCategoryFilter(category) {
+            activeProjectCategory = category;
+            const categories = ['all', 'food', 'game', 'exhibit'];
+            categories.forEach(cat => {
+                const btn = document.getElementById(`btn-filter-${cat}`);
+                if (cat === category) {
+                    btn.className = "px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition";
+                } else {
+                    btn.className = "px-4 py-2 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold transition";
+                }
+            });
+            renderProjects();
+        }
+
+        function filterProjects() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const cards = document.querySelectorAll('#projects-grid .project-card');
+
+            cards.forEach(card => {
+                const tags = card.getAttribute('data-tags').toLowerCase();
+                if (tags.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // D. ダウンロード資料の描画 (削除ボタンは管理者ログイン時のみ)
+        function renderDownloads() {
+            const list = getStoredData('moriyama_keikasai_downloads');
+            const grid = document.getElementById('downloads-grid');
+            const isAdmin = sessionStorage.getItem('keikasai_admin_logged_in') === 'true';
+
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center text-slate-400 py-12 text-sm bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    ダウンロード可能なファイルはありません。
+                </div>`;
+                return;
+            }
+
+            list.forEach(d => {
+                // 管理者ログイン時のみ削除ボタンを動的生成
+                const deleteBtn = isAdmin 
+                    ? `<button onclick="deleteDownloadItem(${d.id}); event.stopPropagation(); event.preventDefault();" class="text-slate-300 hover:text-rose-500 transition duration-150 p-1 rounded-full border border-slate-100 hover:bg-slate-50" title="削除">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                       </button>`
+                    : '';
+
+                const item = document.createElement('div');
+                item.className = "flex items-center justify-between p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl transition text-left cursor-pointer group shadow-sm";
+                item.onclick = () => triggerDownload(d);
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-3 flex-grow min-w-0 pr-2">
+                        <div class="p-2.5 bg-emerald-50 text-emerald-700 rounded-lg shrink-0">
+                            <i data-lucide="file-text" class="w-6 h-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="font-extrabold block text-xs md:text-sm text-slate-800 truncate group-hover:text-emerald-700 transition">${escapeText(d.title)}</span>
+                            <span class="text-[10px] text-slate-400 font-bold block mt-0.5 truncate">${escapeText(d.subtitle)}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        ${deleteBtn}
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-500 transition shrink-0"></i>
+                    </div>
+                `;
+                grid.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        // ダウンロード
+        function triggerDownload(downloadItem) {
+            if (!downloadItem.fileData) {
+                showDemoAlert(downloadItem.title);
+            } else {
+                try {
+                    const link = document.createElement('a');
+                    link.href = downloadItem.fileData;
+                    link.download = downloadItem.fileName || "download_file";
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    showSuccessModal("ダウンロード成功", `「${downloadItem.title}」のダウンロードが開始されました。`);
+                } catch (e) {
+                    alert('ファイルのダウンロードに失敗しました。');
+                }
+            }
+        }
+
+        // カウントダウン
+        function startCountdown() {
+            const target = new Date();
+            target.setFullYear(2027);
+            target.setMonth(6); // 7月 (0-indexed)
+            target.setDate(2);
+            target.setHours(9, 0, 0, 0);
+
+            function update() {
+                const diff = target - new Date();
+                if (diff <= 0) {
+                    document.getElementById('days').innerText = "00";
+                    document.getElementById('hours').innerText = "00";
+                    document.getElementById('minutes').innerText = "00";
+                    document.getElementById('seconds').innerText = "00";
+                    return;
+                }
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(d).padStart(2, '0');
+                document.getElementById('hours').innerText = String(h).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        // スクロールフェードイン
+        function setupScrollAnimation() {
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(s => observer.observe(s));
+        }
+
+        // アラート
+        function showDemoAlert(fileName) {
+            const modal = document.getElementById('demo-modal');
+            const icon = document.getElementById('modal-icon-container');
+            const title = document.getElementById('modal-title-text');
+            const text = document.getElementById('demo-modal-text');
+
+            icon.className = "w-12 h-12 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto mb-4";
+            icon.innerHTML = `<i data-lucide="alert-circle" class="w-6 h-6"></i>`;
+            title.innerText = "資料準備中";
+            text.innerText = `「${fileName}」は現在準備中です。本番の学園祭開催に合わせてアップロード、またはリンク接続が行われます。`;
+            
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // 成功ポップアップ
+        function showSuccessModal(titleText, msgText) {
+            const modal = document.getElementById('demo-modal');
+            const icon = document.getElementById('modal-icon-container');
+            const title = document.getElementById('modal-title-text');
+            const text = document.getElementById('demo-modal-text');
+
+            icon.className = "w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-4";
+            icon.innerHTML = `<i data-lucide="check-circle" class="w-6 h-6"></i>`;
+            title.innerText = titleText;
+            text.innerText = msgText;
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDemoModal() {
+            document.getElementById('demo-modal').classList.add('hidden');
+        }
+
+        // エスケープ
+        function escapeText(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
